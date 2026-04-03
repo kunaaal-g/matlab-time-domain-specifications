@@ -1,0 +1,41 @@
+clc;
+clear;
+close all;
+
+% ----------- DEFINE SYSTEM HERE -----------
+% Example 1:
+% num = [1];
+% den = [1 4 5];
+
+% Example 2:
+% num = [25];
+% den = [1 6 25];
+
+% Example 3:
+num = [16];
+den = [1 8 16];
+% -----------------------------------------
+
+% Create Transfer Function
+sys = tf(num, den);
+
+% Step Response
+figure;
+step(sys);
+grid on;
+title('Step Response');
+
+% Time Domain Specifications
+info = stepinfo(sys);
+
+% Display Results
+disp('--- Time Domain Specifications ---');
+fprintf('Rise Time: %.4f sec\n', info.RiseTime);
+fprintf('Settling Time: %.4f sec\n', info.SettlingTime);
+fprintf('Overshoot: %.2f %%\n', info.Overshoot);
+fprintf('Peak: %.4f\n', info.Peak);
+fprintf('Peak Time: %.4f sec\n', info.PeakTime);
+
+% Additional Parameters
+disp('--- Additional Parameters ---');
+damp(sys)
